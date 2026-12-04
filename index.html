@@ -6,18 +6,14 @@
   <title>TAlexandria — Processo de software ágil</title>
   <meta name="description" content="TAlexandria: processo de software ágil e híbrido aplicado ao desenvolvimento do Tadsxandria.">
 
-  <!-- Fonte -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-  <!-- Paleta e regras customizadas -->
   <link rel="stylesheet" href="styles.css">
 
-  <!-- Tailwind (CDN, para desenvolvimento). Em produção, compile com o Tailwind CLI. -->
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script>
-    // Liga as variáveis de styles.css aos nomes de cores do Tailwind (bg-primary-600, text-ink, ...)
     (() => {
       const v = (name) => `var(--color-${name})`;
       const scale = (name) =>
@@ -43,13 +39,11 @@
     })();
   </script>
 
-  <!-- Lógica de interação e dados -->
   <script src="script.js" defer></script>
 </head>
 
 <body class="bg-surface font-sans text-night antialiased">
 
-  <!-- ============ ÍCONE (losango preenchido; a cor vem de text-*) ============ -->
   <svg width="0" height="0" class="absolute" aria-hidden="true">
     <symbol id="diamond" viewBox="0 0 24 24"><path d="M12 1.5 22.5 12 12 22.5 1.5 12Z" fill="currentColor"/></symbol>
   </svg>
@@ -72,7 +66,7 @@
 
   <div class="mx-auto grid max-w-6xl gap-10 px-6 py-10 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-12 lg:py-12">
 
-    <!-- ============ SIDEBAR (desktop) — preenchida por script.js ============ -->
+    <!-- ============ SIDEBAR (desktop) ============ -->
     <aside class="hidden lg:block">
       <nav aria-label="Navegação da página"
            class="sticky top-24 max-h-[calc(100vh-7.5rem)] overflow-y-auto rounded-3xl bg-panel p-5">
@@ -132,7 +126,7 @@
           </figcaption>
         </figure>
 
-        <!-- Lista de atividades (script.js: ACTIVITIES) -->
+        <!-- Lista de atividades  -->
         <ol id="activities" class="mt-12 divide-y divide-divider border-y border-divider"></ol>
       </section>
 
@@ -143,7 +137,7 @@
         </h2>
         <p class="mt-6 max-w-[70ch] text-base leading-relaxed">O processo é conduzido por papéis claros. A tabela resume o que cada um faz e em quais atividades atua.</p>
 
-        <!-- Tabela responsiva: colunas em telas médias+, blocos empilhados no mobile (script.js: ROLES) -->
+        <!-- Tabela responsiva -->
         <div class="mt-8 overflow-hidden rounded-2xl border border-divider">
           <table class="block w-full border-collapse text-left md:table">
             <caption class="sr-only">Papéis do processo, suas descrições e atividades associadas</caption>
@@ -166,7 +160,7 @@
         </h2>
         <p class="mt-6 max-w-[70ch] text-base leading-relaxed">Artefatos principais do processo, agrupados por tema. Ao lado de cada item, as atividades em que ele é gerado ou utilizado.</p>
 
-        <!-- Tabela de artefatos, com uma linha de cabeçalho por grupo (script.js: ARTIFACT_GROUPS) -->
+        <!-- Tabela de artefatos -->
         <div class="mt-8 overflow-hidden rounded-2xl border border-divider">
           <table class="block w-full border-collapse text-left md:table">
             <caption class="sr-only">Artefatos do processo e as atividades associadas</caption>
@@ -238,7 +232,7 @@
         </h2>
         <p class="mt-6 max-w-[70ch] text-base leading-relaxed">Processo elaborado por:</p>
 
-        <!-- Lista de autores (ordem alfabética), com link para o GitHub -->
+        <!-- Lista de autores -->
         <ul class="mt-6 grid gap-4 sm:grid-cols-3">
           <li>
             <a href="https://github.com/anabsz" target="_blank" rel="noopener"
@@ -289,7 +283,7 @@
     <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
   </button>
 
-  <!-- ============ MENU MOBILE: overlay em tela cheia (100vw × 100vh) ============ -->
+  <!-- ============ MENU MOBILE ============ -->
   <dialog id="menu" aria-label="Menu de navegação"
           class="fixed inset-0 m-0 hidden h-screen max-h-none w-screen max-w-none overflow-y-auto bg-primary-600 p-0 text-white open:block">
     <div class="flex min-h-full flex-col items-center px-6 pb-28 pt-10 text-center">

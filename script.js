@@ -1,8 +1,3 @@
-/* ==========================================================================
-   TAlexandria — script.js
-   1. Dados  2. Auxiliares  3. Renderização  4. Navegação  5. Menu mobile
-   ========================================================================== */
-
 /* ---------- 1. DADOS ---------- */
 
 // [id, título, descrição, papéis, artefatos, práticas]
@@ -43,7 +38,6 @@ const ROLES = [
 ];
 
 // Artefatos consolidados. Cada item: [nome exibido, [variações em minúsculas, como no campo "Artefatos" das atividades]].
-// Variações de estado (atualizado, novo, aprovado, integrado, origem/destino...) são absorvidas pelo artefato principal.
 const ARTIFACT_GROUPS = [
   ["Requisitos e backlog", [
     ["Requisitos identificados", ["requisitos identificados"]],
@@ -97,7 +91,7 @@ const rangeChip = (run) => {
   return `<a href="#${first.toLowerCase()}" title="${first} a ${last}" class="${chipClass}">${first}–${last}</a>`;
 };
 
-// Ordena, remove repetidos e agrupa sequências de 3+ atividades em um único chip (A3–A6)
+// Ordena, remove repetidos e agrupa sequências Ex. (A3–A6)
 const chips = (ids) => {
   const sorted = [...new Set(ids)].sort((x, y) => activityOrder(x) - activityOrder(y));
   const runs = [];
@@ -199,7 +193,6 @@ const navHTML = (c) => groups.map((g, i) => `
       `<li><a href="#${item.id}" data-close class="${c.item}">${esc(item.label)}</a></li>`).join("")}</ul>` : ""}
   </div>`).join("");
 
-// Desktop: itens com marcadores de lista (.nav-list em styles.css)
 $("#side-nav").innerHTML = navHTML({
   divider: "border-t border-divider pt-5",
   title: "font-medium text-ink hover:text-primary-600",
@@ -207,7 +200,6 @@ $("#side-nav").innerHTML = navHTML({
   item: "leading-snug text-night hover:text-primary-600"
 });
 
-// Mobile: lista centralizada, sem marcadores
 $("#menu-nav").innerHTML = navHTML({
   divider: "border-t border-primary-400 pt-6",
   title: "text-lg font-medium text-white",
@@ -215,7 +207,7 @@ $("#menu-nav").innerHTML = navHTML({
   item: "block py-0.5 text-base text-primary-100 hover:text-white"
 });
 
-/* ---------- 5. MENU MOBILE (overlay em tela cheia com <dialog>) ---------- */
+/* ---------- 5. MENU MOBILE ---------- */
 const menu = $("#menu");
 $("#menu-open").addEventListener("click", () => menu.showModal());
 $("#menu-close").addEventListener("click", () => menu.close());

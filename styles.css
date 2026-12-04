@@ -1,10 +1,3 @@
-/* ==========================================================================
-   TAlexandria — styles.css
-   Fonte única da paleta + regras que complementam o Tailwind.
-   O Tailwind lê estas variáveis pela configuração em index.html.
-   ========================================================================== */
-
-/* ---------- 1. TOKENS (paleta do theme.css) ---------- */
 :root {
   --font-sans: 'Lexend', ui-sans-serif, system-ui, sans-serif;
 
@@ -31,7 +24,6 @@
   --color-divider: #cccccc;
   --color-night: #242938;
 
-  /* Roxo: 500 = títulos e favoritos, 600 = botões e destaques */
   --color-primary-50: color-mix(in oklab, var(--color-primary-500) 6%, white);
   --color-primary-100: color-mix(in oklab, var(--color-primary-500) 12%, white);
   --color-primary-200: color-mix(in oklab, var(--color-primary-500) 25%, white);
@@ -44,7 +36,6 @@
   --color-primary-900: color-mix(in oklab, var(--color-primary-600) 40%, black);
   --color-primary-950: color-mix(in oklab, var(--color-primary-600) 25%, black);
 
-  /* Verde: 500 = "Pesquisa" e "Ver detalhes" */
   --color-secondary-50: color-mix(in oklab, var(--color-secondary-500) 6%, white);
   --color-secondary-100: color-mix(in oklab, var(--color-secondary-500) 12%, white);
   --color-secondary-200: color-mix(in oklab, var(--color-secondary-500) 25%, white);
@@ -60,7 +51,6 @@
 
 /* ---------- 2. BASE ---------- */
 html {
-  /* Compensa a navbar fixa ao navegar por âncoras */
   scroll-padding-top: 5rem;
 }
 
@@ -70,9 +60,6 @@ html {
   border-radius: 4px;
 }
 
-/* ---------- 3. NAVEGAÇÃO DESKTOP (sidebar) ----------
-   Os itens correspondem aos <h3> de cada seção e recebem marcadores
-   de lista para criar hierarquia em relação ao título da seção. */
 .nav-list {
   list-style: disc;
   padding-left: 1.1rem;
@@ -86,13 +73,10 @@ html {
   color: var(--color-primary-500);
 }
 
-/* ---------- 4. MENU MOBILE ---------- */
 #menu::backdrop {
   background: transparent;
 }
 
-/* ---------- 5. BARRA DE ROLAGEM ----------
-   Fina, arredondada e na cor da paleta (página, sidebar, tabelas e menu mobile). */
 * {
   scrollbar-width: thin;
   scrollbar-color: var(--color-primary-300) transparent;
@@ -106,7 +90,6 @@ html {
   scrollbar-color: var(--color-lilac) transparent;
 }
 
-/* Fallback para navegadores sem scrollbar-color (Safari mais antigo) */
 @supports not (scrollbar-color: auto) {
   ::-webkit-scrollbar { width: 10px; height: 10px; }
   ::-webkit-scrollbar-track { background: transparent; }
@@ -119,7 +102,6 @@ html {
   ::-webkit-scrollbar-thumb:hover { background: var(--color-primary-500); background-clip: content-box; }
 }
 
-/* ---------- 6. MOVIMENTO REDUZIDO ---------- */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;
