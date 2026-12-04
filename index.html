@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TAlexandria — Processo de software ágil</title>
+  <meta name="description" content="TAlexandria: processo de software ágil e híbrido aplicado ao desenvolvimento do Tadsxandria.">
+
+  <!-- Fonte -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Paleta e regras customizadas -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Tailwind (CDN, para desenvolvimento). Em produção, compile com o Tailwind CLI. -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    // Liga as variáveis de styles.css aos nomes de cores do Tailwind (bg-primary-600, text-ink, ...)
+    (() => {
+      const v = (name) => `var(--color-${name})`;
+      const scale = (name) =>
+        Object.fromEntries([50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950].map((n) => [n, v(`${name}-${n}`)]));
+      const flat = [
+        "surface", "ink", "muted", "line", "chip", "success", "danger", "alert", "danger-soft",
+        "positive", "positive-soft", "info", "info-soft", "gold", "confirm", "cancel",
+        "lilac", "violet", "panel", "divider", "night"
+      ];
+
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: { sans: ["var(--font-sans)"] },
+            colors: {
+              ...Object.fromEntries(flat.map((n) => [n, v(n)])),
+              primary: { ...scale("primary"), soft: v("primary-soft") },
+              secondary: scale("secondary")
+            }
+          }
+        }
+      };
+    })();
+  </script>
+
+  <!-- Lógica de interação e dados -->
+  <script src="script.js" defer></script>
+</head>
+
+<body class="bg-surface font-sans text-night antialiased">
+
+  <!-- ============ ÍCONE (losango preenchido; a cor vem de text-*) ============ -->
+  <svg width="0" height="0" class="absolute" aria-hidden="true">
+    <symbol id="diamond" viewBox="0 0 24 24"><path d="M12 1.5 22.5 12 12 22.5 1.5 12Z" fill="currentColor"/></symbol>
+  </svg>
+
+  <!-- ============ CABEÇALHO / NAVBAR ============ -->
+  <header class="sticky top-0 z-30 bg-primary-600 text-white">
+    <div class="mx-auto flex h-16 max-w-6xl items-center justify-center gap-10 px-6">
+      <a href="#processo" class="flex items-center gap-2 text-lg font-medium">
+        <svg class="size-5 text-lilac"><use href="#diamond"/></svg>TAlexandria
+      </a>
+      <nav aria-label="Principal" class="hidden gap-8 text-base lg:flex">
+        <a class="underline-offset-8 hover:text-lilac hover:underline" href="#processo">Processo</a>
+        <a class="underline-offset-8 hover:text-lilac hover:underline" href="#atividades">Atividades</a>
+        <a class="underline-offset-8 hover:text-lilac hover:underline" href="#papeis">Papéis</a>
+        <a class="underline-offset-8 hover:text-lilac hover:underline" href="#artefatos">Artefatos</a>
+        <a class="underline-offset-8 hover:text-lilac hover:underline" href="#praticas">Práticas ágeis</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="mx-auto grid max-w-6xl gap-10 px-6 py-10 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-12 lg:py-12">
+
+    <!-- ============ SIDEBAR (desktop) — preenchida por script.js ============ -->
+    <aside class="hidden lg:block">
+      <nav aria-label="Navegação da página"
+           class="sticky top-24 max-h-[calc(100vh-7.5rem)] overflow-y-auto rounded-3xl bg-panel p-5">
+        <p class="mb-4 text-base font-medium text-ink">Navegação</p>
+        <div id="side-nav" class="space-y-5 text-sm"></div>
+      </nav>
+    </aside>
+
+    <main class="min-w-0">
+      <h1 class="sr-only">TAlexandria: processo de software ágil</h1>
+
+      <!-- ============ SEÇÃO: PROCESSO ============ -->
+      <section id="processo" data-group class="space-y-12">
+        <h2 class="flex items-center gap-3 text-2xl font-medium text-ink">
+          <svg class="size-6 shrink-0 text-primary-500"><use href="#diamond"/></svg><span>Processo</span><span class="h-px flex-1 bg-divider" aria-hidden="true"></span>
+        </h2>
+
+        <article class="space-y-4 text-base leading-relaxed">
+          <h3 id="o-que-e" class="text-xl font-medium text-ink">O que é um processo de software?</h3>
+          <p class="max-w-[70ch]">Também chamado de processo de engenharia de software, é um conjunto estruturado de atividades, métodos, práticas e transformações que pessoas e ferramentas utilizam para desenvolver, manter e evoluir um sistema de software e seus artefatos associados (como código-fonte, documentação, testes e planos de projeto).</p>
+          <p class="max-w-[70ch]">Na prática, ele funciona como o "roteiro" para a equipe: define quem faz o quê, quando e como alcançar um produto funcional com qualidade.</p>
+          <p class="max-w-[70ch]">Já processos ágeis, um ramo dos processos de softwares, são abordagens de desenvolvimento de software baseadas na entrega iterativa e incremental, onde requisitos e soluções evoluem por meio da colaboração entre equipes multidisciplinares e o cliente.</p>
+          <p class="max-w-[70ch]">Em vez de tentar prever e documentar todo o projeto no início (como nos modelos tradicionais dirigidos a planos), o foco é responder rapidamente às mudanças e entregar software funcionando em ciclos curtos.</p>
+        </article>
+
+        <article class="space-y-4 text-base leading-relaxed">
+          <h3 id="contexto" class="text-xl font-medium text-ink">Contexto do projeto</h3>
+          <p class="max-w-[70ch]">O processo de software ágil proposto neste artefato será aplicado ao Tadsxandria, um sistema web que funciona como um repositório público dos trabalhos e projetos desenvolvidos pelos discentes do curso de TADS da DIATINF, beneficiando a comunidade acadêmica ao permitir guardar e pesquisar sobre os PDS's já produzidos e em desenvolvimento pelos alunos do curso. O sistema tem como cliente o coordenador do curso de TADS, Demóstenes, e como stakeholders todos os participantes do ecossistema da DIANTIF.</p>
+        </article>
+
+        <article class="space-y-4 text-base leading-relaxed">
+          <h3 id="visao-geral" class="text-xl font-medium text-ink">Visão Geral do Processo</h3>
+          <p class="max-w-[70ch]">O TAlexandria é um processo de software ágil e híbrido, concebido para o contexto de PDS corporativo e aplicado ao desenvolvimento do Tadsxandria. Ele combina cerimônias e artefatos do Scrum, gestão visual de fluxo do Kanban e práticas de engenharia do XP para garantir entregas contínuas, iterativas e incrementais de valor.</p>
+          <p class="max-w-[70ch]">A cada Sprint, o ciclo de trabalho estrutura-se por meio de atividades bem definidas: levantamento e priorização de necessidades, planejamento da iteração, criação e atribuição de Issues no quadro Kanban, desenvolvimento em branches padronizadas, revisão por pares via Pull Requests, integração na branch principal (main) e retrospectiva. Conduzido por papéis claros — Product Owner, Facilitador Ágil, Equipe de Desenvolvimento e Revisores —, o processo assegura rastreabilidade, qualidade de código e alinhamento constante com o cliente e os stakeholders até a conclusão do backlog.</p>
+        </article>
+      </section>
+
+      <!-- ============ SEÇÃO: ATIVIDADES ============ -->
+      <section id="atividades" data-group class="mt-20">
+        <h2 class="flex items-center gap-3 text-2xl font-medium text-ink">
+          <svg class="size-6 shrink-0 text-secondary-500"><use href="#diamond"/></svg><span>Atividades</span><span class="h-px flex-1 bg-divider" aria-hidden="true"></span>
+        </h2>
+        <p class="mt-6 max-w-[70ch] text-base leading-relaxed">Cada atividade apresenta sua descrição, os papéis envolvidos, os artefatos produzidos e as práticas ágeis aplicadas ao processo de desenvolvimento.</p>
+
+        <!-- Diagrama de atividades -->
+        <figure id="diagrama" data-nav="Diagrama de atividades" class="mt-10">
+          <h3 class="mb-4 text-xl font-medium text-ink">Diagrama de atividades</h3>
+          <!-- Em telas pequenas o diagrama mantém largura mínima e rola na horizontal, para continuar legível -->
+          <div class="overflow-x-auto rounded-2xl border border-divider bg-white p-3" tabindex="0" role="region" aria-label="Diagrama de atividades (role para os lados)">
+            <img src="img/diagrama-atividades.png" alt="Diagrama do fluxo das 23 atividades do processo TAlexandria, da observação das necessidades à verificação de pendências."
+                 class="h-auto w-full min-w-[44rem] md:min-w-0">
+            <p data-fallback hidden class="p-6 text-sm text-muted">Imagem não encontrada. Salve o diagrama como <code>img/diagrama-atividades.png</code> ao lado deste arquivo.</p>
+          </div>
+          <figcaption class="mt-4 max-w-[70ch] text-sm leading-relaxed text-muted">
+            Após a A23, o fluxo retorna à A4, para atribuição dos responsáveis pelas novas Issues. Em seguida, passa pela criação de branches (A5), recebimento das Issues (A6) e desenvolvimento (A7), seguindo as demais etapas do processo. Na A21, caso não existam pendências ou novas demandas, o processo é encerrado.
+            <a href="img/diagrama-atividades.png" target="_blank" rel="noopener" class="ml-1 text-primary-600 underline underline-offset-4 hover:text-primary-800">Abrir em tamanho original</a>
+          </figcaption>
+        </figure>
+
+        <!-- Lista de atividades (script.js: ACTIVITIES) -->
+        <ol id="activities" class="mt-12 divide-y divide-divider border-y border-divider"></ol>
+      </section>
+
+      <!-- ============ SEÇÃO: PAPÉIS ============ -->
+      <section id="papeis" data-group class="mt-20">
+        <h2 class="flex items-center gap-3 text-2xl font-medium text-ink">
+          <svg class="size-6 shrink-0 text-violet"><use href="#diamond"/></svg><span>Papéis</span><span class="h-px flex-1 bg-divider" aria-hidden="true"></span>
+        </h2>
+        <p class="mt-6 max-w-[70ch] text-base leading-relaxed">O processo é conduzido por papéis claros. A tabela resume o que cada um faz e em quais atividades atua.</p>
+
+        <!-- Tabela responsiva: colunas em telas médias+, blocos empilhados no mobile (script.js: ROLES) -->
+        <div class="mt-8 overflow-hidden rounded-2xl border border-divider">
+          <table class="block w-full border-collapse text-left md:table">
+            <caption class="sr-only">Papéis do processo, suas descrições e atividades associadas</caption>
+            <thead class="hidden md:table-header-group">
+              <tr class="bg-primary-600 text-white">
+                <th scope="col" class="w-48 px-4 py-3 font-medium">Papel</th>
+                <th scope="col" class="px-4 py-3 font-medium">Descrição</th>
+                <th scope="col" class="w-64 px-4 py-3 font-medium">Atividades associadas</th>
+              </tr>
+            </thead>
+            <tbody id="roles" class="block divide-y divide-divider md:table-row-group"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ============ SEÇÃO: ARTEFATOS ============ -->
+      <section id="artefatos" data-group class="mt-20">
+        <h2 class="flex items-center gap-3 text-2xl font-medium text-ink">
+          <svg class="size-6 shrink-0 text-info"><use href="#diamond"/></svg><span>Artefatos</span><span class="h-px flex-1 bg-divider" aria-hidden="true"></span>
+        </h2>
+        <p class="mt-6 max-w-[70ch] text-base leading-relaxed">Artefatos principais do processo, agrupados por tema. Ao lado de cada item, as atividades em que ele é gerado ou utilizado.</p>
+
+        <!-- Tabela de artefatos, com uma linha de cabeçalho por grupo (script.js: ARTIFACT_GROUPS) -->
+        <div class="mt-8 overflow-hidden rounded-2xl border border-divider">
+          <table class="block w-full border-collapse text-left md:table">
+            <caption class="sr-only">Artefatos do processo e as atividades associadas</caption>
+            <thead class="hidden md:table-header-group">
+              <tr class="bg-primary-600 text-white">
+                <th scope="col" class="w-2/5 px-4 py-3 font-medium">Artefato</th>
+                <th scope="col" class="px-4 py-3 font-medium">Atividades associadas</th>
+              </tr>
+            </thead>
+            <tbody id="artifacts" class="block divide-y divide-divider md:table-row-group"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ============ SEÇÃO: PRÁTICAS ÁGEIS ============ -->
+      <section id="praticas" data-group class="mt-20">
+        <h2 class="flex items-center gap-3 text-2xl font-medium text-ink">
+          <svg class="size-6 shrink-0 text-gold"><use href="#diamond"/></svg><span>Práticas ágeis</span><span class="h-px flex-1 bg-divider" aria-hidden="true"></span>
+        </h2>
+        <p class="mt-6 max-w-[70ch] text-base leading-relaxed">O TAlexandria combina cerimônias e artefatos do Scrum, gestão visual de fluxo do Kanban e práticas de engenharia do XP. Veja onde cada um aparece nas atividades.</p>
+
+        <div class="mt-8 space-y-6">
+
+          <!-- Scrum -->
+          <article id="scrum" data-nav="Scrum" class="rounded-2xl bg-primary-100 p-6">
+            <h3 class="flex items-center gap-3 text-xl font-medium text-ink"><svg class="size-5 text-primary-500"><use href="#diamond"/></svg>Scrum</h3>
+            <p class="mt-3 max-w-[70ch] leading-relaxed">Estrutura a Sprint: o que será feito, como será estimado e o que a equipe aprende ao final de cada ciclo.</p>
+            <ul class="mt-4 divide-y divide-primary-200">
+              <li class="py-3"><strong class="font-medium">Product Backlog.</strong> Levantado e priorizado no início do projeto e revisado após cada Sprint. <span data-acts="A1,A20,A21"></span></li>
+              <li class="py-3"><strong class="font-medium">Sprint Planning e Planning Poker.</strong> A equipe seleciona itens, estima as tarefas e define a Meta da Sprint, com Definição de Pronto (DoD), critérios de aceitação e timeboxing. <span data-acts="A2,A22"></span></li>
+              <li class="py-3"><strong class="font-medium">Sprint Backlog.</strong> Gerado no planejamento e acompanhado até a conclusão das tarefas. <span data-acts="A2,A17,A22"></span></li>
+              <li class="py-3"><strong class="font-medium">Retrospectiva.</strong> Conduzida pelo Facilitador Ágil no formato Start/Stop/Continue, com ata, ações de melhoria e lições aprendidas. <span data-acts="A19"></span></li>
+              <li class="py-3"><strong class="font-medium">Product Owner e Facilitador Ágil.</strong> Atuam no levantamento, no planejamento, no registro das tarefas e na análise de pendências. <span data-acts="A1,A2,A3,A20,A21,A22,A23"></span></li>
+            </ul>
+          </article>
+
+          <!-- Kanban -->
+          <article id="kanban" data-nav="Kanban" class="rounded-2xl bg-secondary-100 p-6">
+            <h3 class="flex items-center gap-3 text-xl font-medium text-ink"><svg class="size-5 text-secondary-500"><use href="#diamond"/></svg>Kanban</h3>
+            <p class="mt-3 max-w-[70ch] leading-relaxed">Dá visibilidade ao trabalho: cada tarefa é uma Issue em um quadro do GitHub Projects.</p>
+            <ul class="mt-4 divide-y divide-secondary-200">
+              <li class="py-3"><strong class="font-medium">Quadro e Issues.</strong> Uma Issue para cada atividade planejada, organizada no quadro Kanban. <span data-acts="A3,A23"></span></li>
+              <li class="py-3"><strong class="font-medium">Distribuição de tarefas.</strong> Cada Issue recebe um responsável pelo campo Assignees. <span data-acts="A4,A6"></span></li>
+              <li class="py-3"><strong class="font-medium">Fluxo visual.</strong> O cartão muda de coluna ao fim do desenvolvimento (pronto para revisão) e ao encerrar a Issue. <span data-acts="A8,A16"></span></li>
+              <li class="py-3"><strong class="font-medium">Acompanhamento da Sprint.</strong> O quadro mostra se todas as tarefas previstas foram concluídas. <span data-acts="A17"></span></li>
+            </ul>
+          </article>
+
+          <!-- XP -->
+          <article id="xp" data-nav="XP (Extreme Programming)" class="rounded-2xl bg-info-soft p-6">
+            <h3 class="flex items-center gap-3 text-xl font-medium text-ink"><svg class="size-5 text-info"><use href="#diamond"/></svg>XP (Extreme Programming)</h3>
+            <p class="mt-3 max-w-[70ch] leading-relaxed">Cuida da qualidade técnica: código em pequenos incrementos, revisado por pares e integrado com frequência.</p>
+            <ul class="mt-4 divide-y divide-white/70">
+              <li class="py-3"><strong class="font-medium">Desenvolvimento incremental.</strong> Commits frequentes, refatoração e padrões de código na branch da tarefa. <span data-acts="A7"></span></li>
+              <li class="py-3"><strong class="font-medium">Versionamento e branches.</strong> Uma branch por Issue, com nomenclatura padronizada. <span data-acts="A5,A18"></span></li>
+              <li class="py-3"><strong class="font-medium">Revisão por pares.</strong> Code Review do Pull Request, com feedback técnico e novas revisões até a aprovação. <span data-acts="A11,A12,A13"></span></li>
+              <li class="py-3"><strong class="font-medium">Integração de código.</strong> Pull Request e merge na branch principal (main). <span data-acts="A10,A14"></span></li>
+              <li class="py-3"><strong class="font-medium">Melhoria contínua.</strong> Refatoração e commits incrementais durante as correções. <span data-acts="A13"></span></li>
+            </ul>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ============ SEÇÃO: AUTORES ============ -->
+      <section id="autores" data-group class="mt-20">
+        <h2 class="flex items-center gap-3 text-2xl font-medium text-ink">
+          <svg class="size-6 shrink-0 text-positive"><use href="#diamond"/></svg><span>Autores</span><span class="h-px flex-1 bg-divider" aria-hidden="true"></span>
+        </h2>
+        <p class="mt-6 max-w-[70ch] text-base leading-relaxed">Processo elaborado por:</p>
+
+        <!-- Lista de autores (ordem alfabética), com link para o GitHub -->
+        <ul class="mt-6 grid gap-4 sm:grid-cols-3">
+          <li>
+            <a href="https://github.com/anabsz" target="_blank" rel="noopener"
+               class="flex items-center gap-3 rounded-2xl bg-panel px-5 py-4 hover:bg-positive-soft">
+              <svg class="size-4 shrink-0 text-positive"><use href="#diamond"/></svg>
+              <span class="min-w-0">
+                <span class="block font-medium text-ink">Ana Barbosam</span>
+                <span class="block break-all text-sm text-muted">github.com/anabsz</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/arthursm-aqb" target="_blank" rel="noopener"
+               class="flex items-center gap-3 rounded-2xl bg-panel px-5 py-4 hover:bg-positive-soft">
+              <svg class="size-4 shrink-0 text-positive"><use href="#diamond"/></svg>
+              <span class="min-w-0">
+                <span class="block font-medium text-ink">Arthur Mariz</span>
+                <span class="block break-all text-sm text-muted">github.com/arthursm-aqb</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/Raquel-M325" target="_blank" rel="noopener"
+               class="flex items-center gap-3 rounded-2xl bg-panel px-5 py-4 hover:bg-positive-soft">
+              <svg class="size-4 shrink-0 text-positive"><use href="#diamond"/></svg>
+              <span class="min-w-0">
+                <span class="block font-medium text-ink">Raquel Martiniano</span>
+                <span class="block break-all text-sm text-muted">github.com/Raquel-M325</span>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <!-- ============ RODAPÉ ============ -->
+  <footer class="bg-night text-white">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-6 py-8 text-sm sm:flex-row">
+      <p class="flex items-center gap-2"><svg class="size-4 text-lilac"><use href="#diamond"/></svg>TAlexandria · processo de software ágil do Tadsxandria</p>
+      <p class="flex items-center gap-2 font-medium"><svg class="size-4 text-gold"><use href="#diamond"/></svg>DIATINF/CNAT/IFRN</p>
+    </div>
+  </footer>
+
+  <!-- ============ MENU MOBILE: botão flutuante ============ -->
+  <button id="menu-open" type="button" aria-label="Abrir menu" aria-haspopup="dialog"
+          class="fixed bottom-6 right-6 z-20 grid size-14 place-items-center rounded-full bg-primary-600 text-white hover:bg-primary-700 lg:hidden">
+    <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+
+  <!-- ============ MENU MOBILE: overlay em tela cheia (100vw × 100vh) ============ -->
+  <dialog id="menu" aria-label="Menu de navegação"
+          class="fixed inset-0 m-0 hidden h-screen max-h-none w-screen max-w-none overflow-y-auto bg-primary-600 p-0 text-white open:block">
+    <div class="flex min-h-full flex-col items-center px-6 pb-28 pt-10 text-center">
+      <a href="#processo" data-close class="flex items-center gap-2 text-lg font-medium">
+        <svg class="size-5 text-lilac"><use href="#diamond"/></svg>TAlexandria
+      </a>
+      <nav id="menu-nav" aria-label="Navegação da página" class="mt-8 w-full max-w-sm space-y-6"></nav>
+      <p class="mt-12 flex items-center gap-2 text-sm text-primary-200"><svg class="size-4 text-gold"><use href="#diamond"/></svg>DIATINF/CNAT/IFRN</p>
+    </div>
+    <button id="menu-close" type="button" aria-label="Fechar menu"
+            class="fixed bottom-6 right-6 grid size-14 place-items-center rounded-full bg-lilac text-ink hover:bg-white">
+      <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </dialog>
+
+</body>
+</html>

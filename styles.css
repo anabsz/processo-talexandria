@@ -1,0 +1,127 @@
+/* ==========================================================================
+   TAlexandria — styles.css
+   Fonte única da paleta + regras que complementam o Tailwind.
+   O Tailwind lê estas variáveis pela configuração em index.html.
+   ========================================================================== */
+
+/* ---------- 1. TOKENS (paleta do theme.css) ---------- */
+:root {
+  --font-sans: 'Lexend', ui-sans-serif, system-ui, sans-serif;
+
+  --color-surface: #fffffb;
+  --color-ink: #41076a;
+  --color-muted: #666666;
+  --color-line: #999999;
+  --color-chip: #ececec;
+  --color-success: #63b536;
+  --color-danger: #ff0000;
+  --color-alert: #f44336;
+  --color-danger-soft: #fcc7c3;
+  --color-positive: #00a31e;
+  --color-positive-soft: #cff0d5;
+  --color-info: #00a2bf;
+  --color-info-soft: #c9eaeb;
+  --color-primary-soft: #d5c9eb;
+  --color-gold: #e0b300;
+  --color-confirm: #2aa225;
+  --color-cancel: #f4271c;
+  --color-lilac: #e8bdfe;
+  --color-violet: #8a00fc;
+  --color-panel: #eff4ec;
+  --color-divider: #cccccc;
+  --color-night: #242938;
+
+  /* Roxo: 500 = títulos e favoritos, 600 = botões e destaques */
+  --color-primary-50: color-mix(in oklab, var(--color-primary-500) 6%, white);
+  --color-primary-100: color-mix(in oklab, var(--color-primary-500) 12%, white);
+  --color-primary-200: color-mix(in oklab, var(--color-primary-500) 25%, white);
+  --color-primary-300: color-mix(in oklab, var(--color-primary-500) 45%, white);
+  --color-primary-400: color-mix(in oklab, var(--color-primary-500) 70%, white);
+  --color-primary-500: #5e0dd3;
+  --color-primary-600: #510bb5;
+  --color-primary-700: color-mix(in oklab, var(--color-primary-600) 80%, black);
+  --color-primary-800: color-mix(in oklab, var(--color-primary-600) 60%, black);
+  --color-primary-900: color-mix(in oklab, var(--color-primary-600) 40%, black);
+  --color-primary-950: color-mix(in oklab, var(--color-primary-600) 25%, black);
+
+  /* Verde: 500 = "Pesquisa" e "Ver detalhes" */
+  --color-secondary-50: color-mix(in oklab, var(--color-secondary-500) 6%, white);
+  --color-secondary-100: color-mix(in oklab, var(--color-secondary-500) 12%, white);
+  --color-secondary-200: color-mix(in oklab, var(--color-secondary-500) 25%, white);
+  --color-secondary-300: color-mix(in oklab, var(--color-secondary-500) 45%, white);
+  --color-secondary-400: color-mix(in oklab, var(--color-secondary-500) 70%, white);
+  --color-secondary-500: #286d03;
+  --color-secondary-600: color-mix(in oklab, var(--color-secondary-500) 85%, black);
+  --color-secondary-700: color-mix(in oklab, var(--color-secondary-500) 70%, black);
+  --color-secondary-800: color-mix(in oklab, var(--color-secondary-500) 55%, black);
+  --color-secondary-900: color-mix(in oklab, var(--color-secondary-500) 40%, black);
+  --color-secondary-950: color-mix(in oklab, var(--color-secondary-500) 25%, black);
+}
+
+/* ---------- 2. BASE ---------- */
+html {
+  /* Compensa a navbar fixa ao navegar por âncoras */
+  scroll-padding-top: 5rem;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---------- 3. NAVEGAÇÃO DESKTOP (sidebar) ----------
+   Os itens correspondem aos <h3> de cada seção e recebem marcadores
+   de lista para criar hierarquia em relação ao título da seção. */
+.nav-list {
+  list-style: disc;
+  padding-left: 1.1rem;
+}
+
+.nav-list > li {
+  padding-left: 0.15rem;
+}
+
+.nav-list > li::marker {
+  color: var(--color-primary-500);
+}
+
+/* ---------- 4. MENU MOBILE ---------- */
+#menu::backdrop {
+  background: transparent;
+}
+
+/* ---------- 5. BARRA DE ROLAGEM ----------
+   Fina, arredondada e na cor da paleta (página, sidebar, tabelas e menu mobile). */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-primary-300) transparent;
+}
+
+*:hover {
+  scrollbar-color: var(--color-primary-500) transparent;
+}
+
+#menu {
+  scrollbar-color: var(--color-lilac) transparent;
+}
+
+/* Fallback para navegadores sem scrollbar-color (Safari mais antigo) */
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-primary-300);
+    border: 2px solid transparent;
+    border-radius: 999px;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: var(--color-primary-500); background-clip: content-box; }
+}
+
+/* ---------- 6. MOVIMENTO REDUZIDO ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+}
